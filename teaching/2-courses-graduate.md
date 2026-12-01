@@ -1,0 +1,14 @@
+---
+title: "Graduate courses I can teach"
+---
+- Quantitative Finance
+- Stochastic Processes
+- Stochastic Calculus
+- Applied Probability Models
+- Financial Engineering
+- Financial Computation
+- Numerical Methods and Simulation Analysis
+- Analysis of Financial Time Series
+- Financial Risk Management
+- Financial Economics
+- Actuarial Mathematics for Life Contingent Risk

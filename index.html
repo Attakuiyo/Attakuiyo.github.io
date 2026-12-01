@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pu Ern Kow (邱普恩)</title>
+<meta name="description" content="Pu Ern Kow: mathematician working on financial mathematics, inverse problems and AI in finance.">
+<style>
+  :root {
+    --text: #1f2328; --muted: #59636e; --line: #e3e6ea;
+    --bg: #ffffff; --soft: #f6f8fa; --accent: #1d4e89;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e6e8eb; --muted: #9aa4ae; --line: #2d333b;
+      --bg: #15181c; --soft: #1c2026; --accent: #7fb0e8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 22px; align-items: center; padding-top: 12px; padding-bottom: 12px; overflow-x: auto; }
+  nav .brand { font-weight: 600; color: var(--text); margin-right: auto; white-space: nowrap; }
+  nav a:not(.brand) { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  nav a:not(.brand):hover { color: var(--accent); text-decoration: none; }
+
+  header.hero { display: flex; gap: 36px; align-items: center; padding: 56px 0 40px; }
+  .photo, .initials {
+    flex: 0 0 170px; width: 170px; height: 170px; border-radius: 50%;
+    background: var(--soft); border: 1px solid var(--line);
+  }
+  .photo { object-fit: cover; }
+  .initials {
+    display: none; align-items: center; justify-content: center;
+    font-size: 54px; font-weight: 600; color: var(--accent); letter-spacing: 2px;
+  }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; font-weight: 700; }
+  h1 .zh { font-weight: 400; color: var(--muted); font-size: 26px; margin-left: 6px; }
+  .role { margin: 0 0 4px; font-size: 17px; }
+  .affil { margin: 0 0 16px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { font-size: 14px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  section { padding: 30px 0; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+  section[hidden] { display: none; }
+  h2 { font-size: 21px; margin: 0 0 18px; font-weight: 650; }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  h2 + h3 { margin-top: 0; }
+  p { margin: 0 0 12px; }
+  .md p:last-child { margin-bottom: 0; }
+
+  /* "style: cards" in an about-me file turns its list into cards */
+  .md ul.cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .md ul.cards li { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--muted); font-size: 14.5px; }
+  .md ul.cards li strong { display: block; margin-bottom: 4px; color: var(--accent); font-size: 16px; }
+
+  .entry { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 9px 0; }
+  .entry .when { color: var(--muted); font-size: 14.5px; }
+  .entry .title { font-weight: 600; }
+  .sub, .entry .md { color: var(--muted); font-size: 14.5px; }
+  .entry .md ul { margin: 2px 0 0; padding-left: 18px; }
+  .block .md ul { columns: 2; column-gap: 32px; padding-left: 18px; margin-top: 4px; }
+  .block .md li { font-size: 15px; padding: 1px 0; break-inside: avoid; }
+
+  .pub { padding: 10px 0 12px; }
+  .pub .title { font-weight: 600; }
+  .pub .authors, .pub .venue { font-size: 15px; }
+  .pub .venue { color: var(--muted); }
+  .pub .venue em { color: var(--text); }
+  .pub .md { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; margin-left: 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; font-weight: 400; }
+  .note { font-size: 13.5px; color: var(--muted); }
+  .msg { color: var(--muted); font-style: italic; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 680px) {
+    header.hero { flex-direction: column; text-align: center; gap: 20px; padding-top: 36px; }
+    .links { justify-content: center; }
+    .entry { grid-template-columns: 1fr; gap: 0; }
+    .block .md ul { columns: 1; }
+    nav .brand { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Pu Ern Kow</a>
+    <a href="#about-me">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#conferences">Conferences</a>
+    <a href="#experience">Experience</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#awards">Awards</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Header: name, position and links (edit here) ===== -->
+  <header class="hero">
+    <img class="photo" src="photo.jpg" alt="Pu Ern Kow"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="initials" aria-hidden="true">PK</div>
+    <div>
+      <h1>Pu Ern Kow <span class="zh">邱普恩</span></h1>
+      <p class="role">PhD in Mathematics (degree pending)</p>
+      <p class="affil">Institute of Mathematical Sciences, Universiti Malaya, Malaysia</p>
+      <div class="links">
+        <a href="mailto:kow.puern@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-0084-5580">ORCID</a>
+        <a href="https://github.com/Attakuiyo">GitHub</a>
+        <!-- To add a CV download: upload CV.pdf next to this file, then remove the comment marks below. -->
+        <!-- <a href="CV.pdf">CV (PDF)</a> -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Sections: filled automatically from the folders of the same name ===== -->
+  <div id="about-me"><section><p class="msg">Loading…</p></section></div>
+
+  <section id="publications" hidden>
+    <h2>Publications</h2>
+    <p class="note" style="margin:-8px 0 6px">* Corresponding author</p>
+    <div class="items"></div>
+  </section>
+
+  <section id="conferences" hidden>
+    <h2>Conferences &amp; Talks</h2>
+    <div class="items"></div>
+  </section>
+
+  <section id="experience" hidden>
+    <h2>Academic Experience</h2>
+    <div class="items"></div>
+  </section>
+
+  <section id="teaching" hidden>
+    <h2>Teaching</h2>
+    <div class="items"></div>
+  </section>
+
+  <section id="awards" hidden>
+    <h2>Academic Awards</h2>
+    <div class="items"></div>
+  </section>
+
+  <noscript><p>Please enable JavaScript to see this page.</p></noscript>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Pu Ern Kow</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+/* =====================================================================
+   Settings
+   ===================================================================== */
+const GITHUB_USER = "Attakuiyo";                 // GitHub account that hosts this site
+const REPO        = GITHUB_USER + ".github.io";  // repository name
+const MY_NAMES    = ["Pu Ern Kow", "Pu-Ern Kow"]; // shown in bold in author lists
+
+/* =====================================================================
+   How it works (no need to edit below)
+   Every .md file in these folders becomes one item on the page:
+     about-me/  publications/  conferences/  experience/  teaching/  awards/
+   On GitHub Pages the file list comes from GitHub; when previewing
+   on your computer (preview.bat) it comes from the local folders.
+   ===================================================================== */
+const FOLDERS = ["about-me", "publications", "conferences", "experience", "teaching", "awards"];
+const LOCAL = !location.hostname.endsWith("github.io");
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md  = s => window.marked ? marked.parse(s || "") : "<p>" + esc(s) + "</p>";
+const mdInline = s => window.marked ? marked.parseInline(s || "") : esc(s);
+
+// "---\nkey: value\n---\nbody"  ->  { key: value, body: "..." }
+function parse(text) {
+  const item = { body: text.replace(/^﻿/, "") };
+  const m = item.body.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(\r?\n|$)/);
+  if (m) {
+    item.body = item.body.slice(m[0].length);
+    for (const line of m[1].split(/\r?\n/)) {
+      const i = line.indexOf(":");
+      if (i < 1 || line.trim().startsWith("#")) continue;
+      let v = line.slice(i + 1).trim();
+      if (/^(["']).*\1$/.test(v)) v = v.slice(1, -1);
+      item[line.slice(0, i).trim().toLowerCase()] = v;
+    }
+  }
+  item.body = item.body.trim();
+  return item;
+}
+
+// "2026-12-01" -> "Dec 2026", "2026" -> "2026"
+function niceDate(d) {
+  const m = String(d || "").match(/^(\d{4})(?:-(\d{1,2}))?/);
+  if (!m) return d || "";
+  return m[2] ? MONTHS[+m[2] - 1] + " " + m[1] : m[1];
+}
+
+function boldMe(authors) {
+  let s = esc(authors);
+  for (const n of MY_NAMES) s = s.split(n).join("<strong>" + n + "</strong>");
+  return s;
+}
+
+// Newest first by "date"; files without a date keep file-name order, at the end.
+function sortItems(items) {
+  return items.sort((a, b) => {
+    if (a.date && b.date) return b.date.localeCompare(a.date) || a.file.localeCompare(b.file);
+    if (a.date) return -1;
+    if (b.date) return 1;
+    return a.file.localeCompare(b.file);
+  });
+}
+
+/* ---------- Finding the files ---------- */
+async function listFiles() {
+  const out = Object.fromEntries(FOLDERS.map(f => [f, []]));
+  if (LOCAL) {
+    // Local preview: read the folder listing from the preview server.
+    await Promise.all(FOLDERS.map(async f => {
+      const r = await fetch(f + "/");
+      if (!r.ok) return;
+      const html = await r.text();
+      for (const m of html.matchAll(/href="([^"?#\/]+\.md)"/gi))
+        out[f].push({ name: decodeURIComponent(m[1]), url: f + "/" + m[1] });
+    }));
+    return out;
+  }
+  // GitHub Pages: one request for the repository's file list (cached for 5 minutes).
+  let tree = null;
+  try {
+    const c = JSON.parse(sessionStorage.getItem("tree") || "null");
+    if (c && Date.now() - c.t < 300000) tree = c.tree;
+  } catch (e) {}
+  if (!tree) {
+    const r = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${REPO}/git/trees/HEAD?recursive=1`);
+    if (!r.ok) throw new Error("GitHub file list unavailable (" + r.status + ")");
+    tree = (await r.json()).tree.filter(x => x.type === "blob" && /\.md$/i.test(x.path)).map(x => x.path);
+    try { sessionStorage.setItem("tree", JSON.stringify({ t: Date.now(), tree })); } catch (e) {}
+  }
+  for (const path of tree) {
+    const parts = path.split("/");
+    if (parts.length !== 2) continue;
+    const f = parts[0].toLowerCase();
+    if (out[f]) out[f].push({
+      name: parts[1],
+      url: `https://raw.githubusercontent.com/${GITHUB_USER}/${REPO}/HEAD/` + path.split("/").map(encodeURIComponent).join("/")
+    });
+  }
+  return out;
+}
+
+async function loadFolder(files) {
+  const items = await Promise.all(files.map(async f => {
+    try {
+      const r = await fetch(f.url, { cache: "no-cache" });
+      if (!r.ok) return null;
+      const it = parse(await r.text());
+      it.file = f.name;
+      return it;
+    } catch (e) { return null; }
+  }));
+  return sortItems(items.filter(Boolean));
+}
+
+/* ---------- Drawing each section ---------- */
+function entry(it) {
+  const when = it.period || niceDate(it.date);
+  if (!when) {               // no date or period: a free-text block with a heading (e.g. "Courses I can teach")
+    return `<div class="block">${it.title ? `<h3>${esc(it.title)}</h3>` : ""}<div class="md">${md(it.body)}</div></div>`;
+  }
+  const title = it.link ? `<a href="${esc(it.link)}">${esc(it.title)}</a>` : esc(it.title);
+  const org = it.org || it.event || "";
+  const place = [org, it.location].filter(Boolean).map(esc).join(", ");
+  return `<div class="entry"><span class="when">${esc(when)}</span><div>
+      <div><span class="title">${title}</span>${it.type ? `<span class="tag">${esc(it.type)}</span>` : ""}</div>
+      ${place ? `<div class="sub">${place}</div>` : ""}
+      ${it.body ? `<div class="md">${md(it.body)}</div>` : ""}
+    </div></div>`;
+}
+
+function publication(it) {
+  const title = it.link ? `<a href="${esc(it.link)}">${esc(it.title)}</a>` : esc(it.title);
+  const venue = [it.venue ? `<em>${esc(it.venue)}</em>` : "", esc(it.year || "")].filter(Boolean).join(", ");
+  return `<div class="pub">
+      <div class="title">${title}</div>
+      ${it.authors ? `<div class="authors">${boldMe(it.authors)}</div>` : ""}
+      <div class="venue">${venue}${it.status ? `<span class="tag">${esc(it.status)}</span>` : ""}</div>
+      ${it.body ? `<div class="md">${md(it.body)}</div>` : ""}
+    </div>`;
+}
+
+function grouped(items) {    // experience: one sub-heading per "group", in alphabetical order
+  const groups = {};
+  for (const it of items) (groups[it.group || ""] ||= []).push(it);
+  return Object.keys(groups).sort().map(g =>
+    (g ? `<h3>${esc(g)}</h3>` : "") + groups[g].map(entry).join("")).join("");
+}
+
+function aboutMe(items) {    // about-me: each file is its own section, in file-name order
+  items.sort((a, b) => a.file.localeCompare(b.file));
+  return items.map(it => {
+    let html = md(it.body);
+    if ((it.style || "").toLowerCase() === "cards") html = html.replace("<ul>", '<ul class="cards">');
+    return `<section>${it.title ? `<h2>${esc(it.title)}</h2>` : ""}<div class="md">${html}</div></section>`;
+  }).join("");
+}
+
+function show(id, items, draw) {
+  const sec = document.getElementById(id);
+  if (!items.length) return;
+  sec.querySelector(".items").innerHTML = draw(items);
+  sec.hidden = false;
+}
+
+(async function main() {
+  const about = document.getElementById("about-me");
+  if (location.protocol === "file:") {
+    about.innerHTML = '<section><p class="msg">To preview on your computer, double-click <b>preview.bat</b> instead of opening this file directly.</p></section>';
+    return;
+  }
+  try {
+    const files = await listFiles();
+    const data = Object.fromEntries(await Promise.all(FOLDERS.map(async f => [f, await loadFolder(files[f])])));
+    about.innerHTML = aboutMe(data["about-me"]);
+    show("publications", data.publications, items => items.map(publication).join(""));
+    show("conferences", data.conferences, items => items.map(entry).join(""));
+    show("experience", data.experience, grouped);
+    show("teaching", data.teaching, items => items.map(entry).join(""));
+    show("awards", data.awards, items => items.map(entry).join(""));
+  } catch (e) {
+    about.innerHTML = `<section><p class="msg">Sorry, the page content could not be loaded right now (${esc(e.message)}). Please refresh in a minute.</p></section>`;
+  }
+})();
+</script>
+</body>
+</html>
